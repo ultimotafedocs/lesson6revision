@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAL Level 2 — Bills & Payments Interactive Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #1B3A5C;
+    --teal:   #2E7D8F;
+    --teal2:  #3A9DB0;
+    --gold:   #C8A84B;
+    --gold2:  #F0D080;
+    --cream:  #FDF8F0;
+    --white:  #FFFFFF;
+    --light:  #EEF4F7;
+    --border: #B0C8D4;
+    --text:   #1A2840;
+    --mid:    #4A6274;
+    --green:  #27AE60;
+    --red:    #C0392B;
+    --greenBg:#E8F8F0;
+    --redBg:  #FDECEA;
+    --shadow: 0 4px 20px rgba(27,58,92,0.10);
+    --radius: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, transparent, transparent 40px, rgba(200,168,75,.06) 40px, rgba(200,168,75,.06) 41px);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 28px 32px;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .site-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 5vw, 38px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .site-header h1 span { color: var(--gold2); }
+  .site-header p {
+    color: #A8C8D8;
+    font-size: 15px;
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .outcomes-pill {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .outcomes-pill span {
+    background: rgba(46,125,143,.35);
+    border: 1px solid rgba(46,125,143,.5);
+    color: #9DDAEC;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(27,58,92,.08);
+  }
+  .nav-tabs-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs-inner::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: none;
+    padding: 16px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mid);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+    position: relative;
+    top: 2px;
+  }
+  .tab-btn:hover { color: var(--teal); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+  .tab-num {
+    display: inline-block;
+    width: 20px; height: 20px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    margin-right: 7px;
+  }
+  .tab-btn.active .tab-num { background: var(--navy); }
+
+  /* ── MAIN CONTENT ── */
+  main { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: none; } }
+
+  /* ── SECTION HEADING ── */
+  .sec-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .sec-icon {
+    flex: none;
+    width: 52px; height: 52px;
+    background: var(--navy);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .sec-head-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .sec-head-text p { font-size: 14px; color: var(--mid); line-height: 1.55; }
+  .outcome-tag {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    transition: border-color .2s, box-shadow .2s;
+    position: relative;
+  }
+  .q-card:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(46,125,143,.12); }
+  .q-num {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    margin-right: 10px;
+    flex: none;
+  }
+  .q-label {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .q-label strong { color: var(--navy); }
+  .blank { display: inline-block; min-width: 120px; height: 2px; background: var(--border); margin: 0 4px; vertical-align: middle; }
+
+  /* Radio options (Activity 1) */
+  .options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .opt-label {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all .15s;
+    user-select: none;
+  }
+  .opt-label input { display: none; }
+  .opt-label:hover { border-color: var(--teal); background: #F0F8FA; }
+  .opt-label.selected { border-color: var(--teal); background: #E0F2F7; color: var(--navy); font-weight: 500; }
+  .opt-label.correct { border-color: var(--green); background: var(--greenBg); color: #1A7A45; font-weight: 600; }
+  .opt-label.wrong { border-color: var(--red); background: var(--redBg); color: var(--red); text-decoration: line-through; }
+  .opt-label.reveal-correct { border-color: var(--green); background: var(--greenBg); color: #1A7A45; }
+
+  /* Feedback pill */
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    align-items: center;
+    gap: 6px;
+  }
+  .feedback.show { display: flex; }
+  .feedback.ok { background: var(--greenBg); color: #1A7A45; border-left: 3px solid var(--green); }
+  .feedback.no { background: var(--redBg); color: var(--red); border-left: 3px solid var(--red); }
+
+  /* ── BANK STATEMENT (Activity 2) ── */
+  .bank-wrap {
+    background: var(--white);
+    border: 2px solid var(--navy);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .bank-header {
+    background: var(--navy);
+    padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .bank-header h3 { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--white); }
+  .bank-header span { font-size: 13px; color: #A8C8D8; }
+  .bank-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .bank-table th {
+    background: var(--light);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .bank-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .bank-table tr:last-child td { border-bottom: none; }
+  .bank-table tr:nth-child(even) td { background: #F8FAFB; }
+  .debit-cell { color: var(--red); font-weight: 600; }
+  .credit-cell { color: var(--green); font-weight: 600; }
+  .balance-cell { font-weight: 700; color: var(--navy); }
+
+  /* Input fields (Activity 2) */
+  .calc-input {
+    width: 110px;
+    padding: 7px 10px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--navy);
+    background: var(--white);
+    transition: border-color .2s;
+    text-align: right;
+  }
+  .calc-input:focus { outline: none; border-color: var(--teal); }
+  .calc-input.correct-ans { border-color: var(--green); background: var(--greenBg); color: #1A7A45; }
+  .calc-input.wrong-ans { border-color: var(--red); background: var(--redBg); }
+
+  /* ── DROP-DOWN (Activity 3) ── */
+  .convo-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .convo-title {
+    background: var(--light);
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    border-bottom: 1.5px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .convo-body { padding: 16px 18px; }
+  .convo-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    flex-wrap: wrap;
+  }
+  .speaker {
+    font-weight: 700;
+    color: var(--teal);
+    flex: none;
+    min-width: 68px;
+  }
+  .speaker.b { color: var(--gold); }
+  select.dropdown {
+    padding: 4px 10px;
+    border: 2px solid var(--border);
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color .2s;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%232E7D8F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+  select.dropdown:focus { outline: none; border-color: var(--teal); }
+  select.dropdown.correct-dd { border-color: var(--green); background-color: var(--greenBg); color: #1A7A45; }
+  select.dropdown.wrong-dd { border-color: var(--red); background-color: var(--redBg); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: #24508A; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27,58,92,.25); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: #D4B460; }
+  .btn-outline { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+  /* ── SCORE BANNER ── */
+  .score-banner {
+    display: none;
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 24px;
+    color: #fff;
+    font-size: 16px;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .score-banner.show { display: flex; animation: fadeIn .4s ease; }
+  .score-big { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--gold2); line-height: 1; }
+  .score-msg { font-size: 14px; color: #A8C8D8; margin-top: 4px; }
+
+  /* ── ANSWER KEY MODAL ── */
+  #ak-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(10,20,40,.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+  #ak-overlay.show { display: flex; }
+  #ak-modal {
+    background: var(--white);
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  }
+  #ak-modal-head {
+    background: var(--navy);
+    padding: 20px 24px;
+    border-radius: 16px 16px 0 0;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0;
+  }
+  #ak-modal-head h3 { font-family: 'DM Serif Display', serif; color: #fff; font-size: 20px; }
+  #ak-close {
+    background: rgba(255,255,255,.15);
+    border: none; border-radius: 50%;
+    width: 32px; height: 32px;
+    color: #fff; font-size: 18px;
+    cursor: pointer; transition: background .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #ak-close:hover { background: rgba(255,255,255,.3); }
+  #ak-body { padding: 24px; }
+  .ak-section { margin-bottom: 24px; }
+  .ak-section h4 { font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  .ak-item { display: flex; gap: 10px; margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+  .ak-num { font-weight: 700; color: var(--teal); flex: none; min-width: 24px; }
+  .ak-ans { color: var(--text); }
+  .ak-ans strong { color: var(--green); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { margin-bottom: 28px; }
+  .progress-label { font-size: 13px; color: var(--mid); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 3px; transition: width .4s ease; }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    border-left: 4px solid var(--gold);
+    background: #FFFBF0;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: var(--mid);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .callout strong { color: var(--navy); }
+
+  /* ── COMPREHENSION ── */
+  .comp-q { margin-bottom: 18px; }
+  .comp-q p { font-size: 15px; color: var(--text); margin-bottom: 8px; font-weight: 500; }
+  .comp-q select { width: 100%; max-width: 400px; }
+
+  @media (max-width: 600px) {
+    .tab-btn { padding: 14px 16px; font-size: 13px; }
+    .q-label { font-size: 15px; }
+    .options { flex-direction: column; }
+    .bank-table { font-size: 12px; }
+    .bank-table th, .bank-table td { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="badge">EAL Level 2</div>
+    <h1>Bills &amp; <span>Payments</span><br>Interactive Activities</h1>
+    <p>Practise managing everyday bills and payments, reading bank statements, and talking about money in Australian English.</p>
+    <div class="outcomes-pill">
+      <span>💳 Handle bill payments</span>
+      <span>🏦 Bank transactions</span>
+      <span>🗣️ Everyday money language</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs" role="tablist">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="showTab('a1')" role="tab"><span class="tab-num">1</span>Word Choice</button>
+    <button class="tab-btn" onclick="showTab('a2')" role="tab"><span class="tab-num">2</span>Bank Transactions</button>
+    <button class="tab-btn" onclick="showTab('a3')" role="tab"><span class="tab-num">3</span>Conversations</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════
+     ACTIVITY 1 — Word Choice (10 items)
+══════════════════════════════════════════════════════ -->
+<section id="a1" class="section active">
+
+  <div class="sec-head">
+    <div class="sec-icon">🎯</div>
+    <div class="sec-head-text">
+      <h2>Activity 1: Choose the Correct Word</h2>
+      <p>Choose the correct word to complete each sentence about bills and payments.</p>
+      <span class="outcome-tag">Learning outcome: Handle money related to bills and payments</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>How to do this activity:</strong> Read each sentence. Choose the best word to complete it. Click <em>Check Answers</em> when you have finished all 10 questions.
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress</span><span id="a1-prog-count">0 / 10 answered</span></div>
+    <div class="progress-track"><div class="progress-fill" id="a1-prog" style="width:0%"></div></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="a1q1">
+    <div class="q-label"><span class="q-num">1</span>The amount of money you have in your bank account right now is called your <strong>___</strong>.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q1" value="balance">balance</label>
+      <label class="opt-label"><input type="radio" name="a1q1" value="debit">debit</label>
+      <label class="opt-label"><input type="radio" name="a1q1" value="deposit">deposit</label>
+    </div>
+    <div class="feedback" id="fb-a1q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="a1q2">
+    <div class="q-label"><span class="q-num">2</span>When money is taken <strong>out</strong> of your bank account, it is called a <strong>___</strong>.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q2" value="credit">credit</label>
+      <label class="opt-label"><input type="radio" name="a1q2" value="debit">debit</label>
+      <label class="opt-label"><input type="radio" name="a1q2" value="salary">salary</label>
+    </div>
+    <div class="feedback" id="fb-a1q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="a1q3">
+    <div class="q-label"><span class="q-num">3</span>Fatima pays her electricity bill every three months. This is called a <strong>___</strong> payment.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q3" value="monthly">monthly</label>
+      <label class="opt-label"><input type="radio" name="a1q3" value="quarterly">quarterly</label>
+      <label class="opt-label"><input type="radio" name="a1q3" value="weekly">weekly</label>
+    </div>
+    <div class="feedback" id="fb-a1q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="a1q4">
+    <div class="q-label"><span class="q-num">4</span>Ahmed uses <strong>___</strong> to pay his water bill online through his banking app.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q4" value="BPay">BPay</label>
+      <label class="opt-label"><input type="radio" name="a1q4" value="cash">cash</label>
+      <label class="opt-label"><input type="radio" name="a1q4" value="cheque">cheque</label>
+    </div>
+    <div class="feedback" id="fb-a1q4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="a1q5">
+    <div class="q-label"><span class="q-num">5</span>Sara's rent is paid <strong>___</strong>, which means every two weeks.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q5" value="weekly">weekly</label>
+      <label class="opt-label"><input type="radio" name="a1q5" value="fortnightly">fortnightly</label>
+      <label class="opt-label"><input type="radio" name="a1q5" value="annually">annually</label>
+    </div>
+    <div class="feedback" id="fb-a1q5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="a1q6">
+    <div class="q-label"><span class="q-num">6</span>A <strong>___</strong> is a list of all the money you have spent and received in your bank account.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q6" value="receipt">receipt</label>
+      <label class="opt-label"><input type="radio" name="a1q6" value="transaction record">transaction record</label>
+      <label class="opt-label"><input type="radio" name="a1q6" value="bill">bill</label>
+    </div>
+    <div class="feedback" id="fb-a1q6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="a1q7">
+    <div class="q-label"><span class="q-num">7</span>When Mina's pay goes into her bank account, this is a <strong>___</strong>.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q7" value="withdrawal">withdrawal</label>
+      <label class="opt-label"><input type="radio" name="a1q7" value="credit">credit</label>
+      <label class="opt-label"><input type="radio" name="a1q7" value="debit">debit</label>
+    </div>
+    <div class="feedback" id="fb-a1q7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="a1q8">
+    <div class="q-label"><span class="q-num">8</span>Carlos set up a <strong>___</strong> so his rent is paid automatically every fortnight without him doing anything.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q8" value="direct debit">direct debit</label>
+      <label class="opt-label"><input type="radio" name="a1q8" value="cash payment">cash payment</label>
+      <label class="opt-label"><input type="radio" name="a1q8" value="refund">refund</label>
+    </div>
+    <div class="feedback" id="fb-a1q8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="a1q9">
+    <div class="q-label"><span class="q-num">9</span>Lin made a rough <strong>___</strong> of her bills before adding the exact amounts on her calculator.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q9" value="estimate">estimate</label>
+      <label class="opt-label"><input type="radio" name="a1q9" value="receipt">receipt</label>
+      <label class="opt-label"><input type="radio" name="a1q9" value="withdrawal">withdrawal</label>
+    </div>
+    <div class="feedback" id="fb-a1q9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="a1q10">
+    <div class="q-label"><span class="q-num">10</span>After paying all the bills, the money that is left over in the account is the <strong>___</strong> balance.</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a1q10" value="remaining">remaining</label>
+      <label class="opt-label"><input type="radio" name="a1q10" value="overdue">overdue</label>
+      <label class="opt-label"><input type="radio" name="a1q10" value="quarterly">quarterly</label>
+    </div>
+    <div class="feedback" id="fb-a1q10"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkA1()">✓ Check Answers</button>
+    <button class="btn btn-outline" onclick="resetA1()">↺ Reset</button>
+    <button class="btn btn-gold" onclick="showAnswerKey('a1')">📋 Answer Key</button>
+  </div>
+
+  <div class="score-banner" id="a1-score">
+    <div>
+      <div class="score-big" id="a1-score-num"></div>
+      <div class="score-msg" id="a1-score-msg"></div>
+    </div>
+    <div style="flex:1;font-size:14px;color:#A8C8D8;line-height:1.7" id="a1-score-detail"></div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     ACTIVITY 2 — Bank Transactions (15 items)
+══════════════════════════════════════════════════════ -->
+<section id="a2" class="section">
+
+  <div class="sec-head">
+    <div class="sec-icon">🏦</div>
+    <div class="sec-head-text">
+      <h2>Activity 2: Bank Transactions</h2>
+      <p>Read the bank statement and answer the questions. Use addition and subtraction.</p>
+      <span class="outcome-tag">Learning outcome: Identify and perform simple operations using Australian money</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>How to do this activity:</strong> Read the bank statement carefully. Type your answers in the boxes. Use a calculator if you need to. Click <em>Check Answers</em> when finished.
+  </div>
+
+  <!-- BANK STATEMENT -->
+  <div class="bank-wrap">
+    <div class="bank-header">
+      <h3>🏦 Aussie Community Bank — Account Statement</h3>
+      <span>Account holder: Kim Nguyen &nbsp;|&nbsp; May 2024</span>
+    </div>
+    <div style="overflow-x:auto">
+    <table class="bank-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Date</th><th>Description</th><th>Debit (−)</th><th>Credit (+)</th><th>Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1001</td><td>1 May</td><td>Opening balance</td><td>—</td><td>—</td><td class="balance-cell">$1,240.00</td></tr>
+        <tr><td>1002</td><td>3 May</td><td>Grocery Plus supermarket</td><td class="debit-cell">$187.50</td><td>—</td><td class="balance-cell">$1,052.50</td></tr>
+        <tr><td>1003</td><td>7 May</td><td>Salary — Green Valley Café</td><td>—</td><td class="credit-cell">$960.00</td><td class="balance-cell">$2,012.50</td></tr>
+        <tr><td>1004</td><td>10 May</td><td>AGL Energy — electricity bill</td><td class="debit-cell">$246.00</td><td>—</td><td class="balance-cell">$1,766.50</td></tr>
+        <tr><td>1005</td><td>12 May</td><td>Sydney Water — water bill</td><td class="debit-cell">$78.40</td><td>—</td><td class="balance-cell">$1,688.10</td></tr>
+        <tr><td>1006</td><td>14 May</td><td>Rental payment — BPay</td><td class="debit-cell">$880.00</td><td>—</td><td class="balance-cell">$808.10</td></tr>
+        <tr><td>1007</td><td>19 May</td><td>Mobile phone plan — Telstra</td><td class="debit-cell">$45.00</td><td>—</td><td class="balance-cell">$763.10</td></tr>
+        <tr><td>1008</td><td>21 May</td><td>Salary — Green Valley Café</td><td>—</td><td class="credit-cell">$960.00</td><td class="balance-cell">$1,723.10</td></tr>
+        <tr><td>1009</td><td>24 May</td><td>Internet bill — NBN Co</td><td class="debit-cell">$89.95</td><td>—</td><td class="balance-cell">$1,633.15</td></tr>
+        <tr><td>1010</td><td>28 May</td><td>Grocery Plus supermarket</td><td class="debit-cell">$204.60</td><td>—</td><td class="balance-cell">$1,428.55</td></tr>
+        <tr><td>1011</td><td>30 May</td><td>Centrelink — family payment</td><td>—</td><td class="credit-cell">$150.00</td><td class="balance-cell">$1,578.55</td></tr>
+        <tr><td>1012</td><td>31 May</td><td>Gas bill — Origin Energy</td><td class="debit-cell">$134.20</td><td>—</td><td class="balance-cell">$1,444.35</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress</span><span id="a2-prog-count">0 / 15 answered</span></div>
+    <div class="progress-track"><div class="progress-fill" id="a2-prog" style="width:0%"></div></div>
+  </div>
+
+  <!-- SECTION A: Comprehension -->
+  <h3 style="font-family:'DM Serif Display',serif;color:var(--navy);font-size:18px;margin-bottom:16px;margin-top:4px;">Section A: Comprehension Questions</h3>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">1</span>What is Kim's account balance at the start of May?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q1" value="$960.00">$960.00</label>
+      <label class="opt-label"><input type="radio" name="a2q1" value="$1,240.00">$1,240.00</label>
+      <label class="opt-label"><input type="radio" name="a2q1" value="$2,012.50">$2,012.50</label>
+    </div>
+    <div class="feedback" id="fb-a2q1"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">2</span>Which bill costs the most money?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q2" value="Electricity">Electricity</label>
+      <label class="opt-label"><input type="radio" name="a2q2" value="Rental payment">Rental payment</label>
+      <label class="opt-label"><input type="radio" name="a2q2" value="Internet">Internet</label>
+    </div>
+    <div class="feedback" id="fb-a2q2"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">3</span>How many times does Kim receive her salary in May?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q3" value="Once">Once</label>
+      <label class="opt-label"><input type="radio" name="a2q3" value="Twice">Twice</label>
+      <label class="opt-label"><input type="radio" name="a2q3" value="Three times">Three times</label>
+    </div>
+    <div class="feedback" id="fb-a2q3"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">4</span>Kim pays her rent using BPay. Is this a debit or a credit?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q4" value="Debit">Debit</label>
+      <label class="opt-label"><input type="radio" name="a2q4" value="Credit">Credit</label>
+    </div>
+    <div class="feedback" id="fb-a2q4"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">5</span>What is the balance after Kim pays the electricity bill on 10 May?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q5" value="$1,688.10">$1,688.10</label>
+      <label class="opt-label"><input type="radio" name="a2q5" value="$1,766.50">$1,766.50</label>
+      <label class="opt-label"><input type="radio" name="a2q5" value="$808.10">$808.10</label>
+    </div>
+    <div class="feedback" id="fb-a2q5"></div>
+  </div>
+
+  <!-- SECTION B: Calculations -->
+  <h3 style="font-family:'DM Serif Display',serif;color:var(--navy);font-size:18px;margin-bottom:16px;margin-top:28px;">Section B: Calculations</h3>
+  <div class="callout">Type your answer including the dollar sign. Example: <strong>$125.00</strong></div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">6</span>What is the total of Kim's two salary payments in May?<br><small style="color:var(--mid)">$960.00 + $960.00 = </small></div>
+    <input type="text" class="calc-input" id="a2q6" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q6"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">7</span>What is the total of both grocery shopping trips?<br><small style="color:var(--mid)">$187.50 + $204.60 = </small></div>
+    <input type="text" class="calc-input" id="a2q7" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q7"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">8</span>What is the total of all three utility bills (electricity + water + gas)?<br><small style="color:var(--mid)">$246.00 + $78.40 + $134.20 = </small></div>
+    <input type="text" class="calc-input" id="a2q8" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q8"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">9</span>How much more does Kim spend on groceries than on her internet bill?<br><small style="color:var(--mid)">($187.50 + $204.60) − $89.95 = </small></div>
+    <input type="text" class="calc-input" id="a2q9" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q9"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">10</span>What is the total of ALL debits (money out) in May?<br><small style="color:var(--mid)">$187.50 + $246.00 + $78.40 + $880.00 + $45.00 + $89.95 + $204.60 + $134.20 = </small></div>
+    <input type="text" class="calc-input" id="a2q10" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q10"></div>
+  </div>
+
+  <!-- SECTION C: Problem Solving -->
+  <h3 style="font-family:'DM Serif Display',serif;color:var(--navy);font-size:18px;margin-bottom:16px;margin-top:28px;">Section C: Problem Solving</h3>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">11</span>Kim starts May with $1,240.00. She receives two salary payments of $960.00 each. What is the total money that came <strong>into</strong> her account (salary + Centrelink)?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q11" value="$2,070.00">$2,070.00</label>
+      <label class="opt-label"><input type="radio" name="a2q11" value="$1,920.00">$1,920.00</label>
+      <label class="opt-label"><input type="radio" name="a2q11" value="$2,220.00">$2,220.00</label>
+    </div>
+    <div class="feedback" id="fb-a2q11"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">12</span>Kim's rent is $880.00 per fortnight. How much does she pay in rent over 4 fortnights?</div>
+    <input type="text" class="calc-input" id="a2q12" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q12"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">13</span>How much does Kim spend on bills and rent together (electricity + water + gas + internet + mobile + rent)?</div>
+    <input type="text" class="calc-input" id="a2q13" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q13"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">14</span>Kim's electricity bill was $246.00 this quarter. Last quarter it was $198.00. By how much did the electricity bill increase?</div>
+    <div class="options">
+      <label class="opt-label"><input type="radio" name="a2q14" value="$48.00">$48.00</label>
+      <label class="opt-label"><input type="radio" name="a2q14" value="$44.00">$44.00</label>
+      <label class="opt-label"><input type="radio" name="a2q14" value="$52.00">$52.00</label>
+    </div>
+    <div class="feedback" id="fb-a2q14"></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label"><span class="q-num">15</span>Kim's closing balance at the end of May is $1,444.35. She started with $1,240.00. How much more does she have now compared to the start of the month?</div>
+    <input type="text" class="calc-input" id="a2q15" placeholder="$0.00" oninput="updateA2Progress()">
+    <div class="feedback" id="fb-a2q15"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkA2()">✓ Check Answers</button>
+    <button class="btn btn-outline" onclick="resetA2()">↺ Reset</button>
+    <button class="btn btn-gold" onclick="showAnswerKey('a2')">📋 Answer Key</button>
+  </div>
+
+  <div class="score-banner" id="a2-score">
+    <div>
+      <div class="score-big" id="a2-score-num"></div>
+      <div class="score-msg" id="a2-score-msg"></div>
+    </div>
+    <div style="flex:1;font-size:14px;color:#A8C8D8;line-height:1.7" id="a2-score-detail"></div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     ACTIVITY 3 — Conversations (15 drop-down items)
+══════════════════════════════════════════════════════ -->
+<section id="a3" class="section">
+
+  <div class="sec-head">
+    <div class="sec-icon">💬</div>
+    <div class="sec-head-text">
+      <h2>Activity 3: Paying the Bills — Conversations</h2>
+      <p>Complete the conversations by choosing the correct word from each drop-down menu.</p>
+      <span class="outcome-tag">Learning outcome: Use key language to talk about paying bills</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>How to do this activity:</strong> Read each conversation. Choose the correct word from the drop-down menus to complete the sentences. Click <em>Check Answers</em> when finished.
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress</span><span id="a3-prog-count">0 / 15 answered</span></div>
+    <div class="progress-track"><div class="progress-fill" id="a3-prog" style="width:0%"></div></div>
+  </div>
+
+  <!-- CONVERSATION 1 -->
+  <div class="convo-card">
+    <div class="convo-title">📍 Conversation 1: Opening the App</div>
+    <div class="convo-body">
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>Can you open the banking app and check our <select class="dropdown" id="dd1" onchange="updateA3Progress()"><option value="">— choose —</option><option>balance</option><option>salary</option><option>receipt</option></select>?</span>
+      </div>
+      <div class="feedback" id="fb-dd1"></div>
+
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>Sure. We have $3,150.00 in the account before we pay anything.</span>
+      </div>
+
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>Good. Our wages were both <select class="dropdown" id="dd2" onchange="updateA3Progress()"><option value="">— choose —</option><option>debited</option><option>deposited</option><option>withdrawn</option></select> overnight.</span>
+      </div>
+      <div class="feedback" id="fb-dd2"></div>
+
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>Yes, I can see both <select class="dropdown" id="dd3" onchange="updateA3Progress()"><option value="">— choose —</option><option>debits</option><option>credits</option><option>bills</option></select> on the transaction record.</span>
+      </div>
+      <div class="feedback" id="fb-dd3"></div>
+    </div>
+  </div>
+
+  <!-- CONVERSATION 2 -->
+  <div class="convo-card">
+    <div class="convo-title">📍 Conversation 2: The Electricity Bill</div>
+    <div class="convo-body">
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>The electricity bill arrived. It's $246.00 this <select class="dropdown" id="dd4" onchange="updateA3Progress()"><option value="">— choose —</option><option>year</option><option>week</option><option>quarter</option></select>.</span>
+      </div>
+      <div class="feedback" id="fb-dd4"></div>
+
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>That's more than last time. Did it go <select class="dropdown" id="dd5" onchange="updateA3Progress()"><option value="">— choose —</option><option>up</option><option>down</option><option>back</option></select>?</span>
+      </div>
+      <div class="feedback" id="fb-dd5"></div>
+
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>Yes, it went up by $48.00. We should pay it through <select class="dropdown" id="dd6" onchange="updateA3Progress()"><option value="">— choose —</option><option>ATM</option><option>BPay</option><option>cheque</option></select> today.</span>
+      </div>
+      <div class="feedback" id="fb-dd6"></div>
+    </div>
+  </div>
+
+  <!-- CONVERSATION 3 -->
+  <div class="convo-card">
+    <div class="convo-title">📍 Conversation 3: Paying the Rent</div>
+    <div class="convo-body">
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>What about the rent? It's $880.00 every <select class="dropdown" id="dd7" onchange="updateA3Progress()"><option value="">— choose —</option><option>month</option><option>fortnight</option><option>year</option></select>.</span>
+      </div>
+      <div class="feedback" id="fb-dd7"></div>
+
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>It's already <select class="dropdown" id="dd8" onchange="updateA3Progress()"><option value="">— choose —</option><option>lost</option><option>sorted</option><option>cancelled</option></select>. The <select class="dropdown" id="dd9" onchange="updateA3Progress()"><option value="">— choose —</option><option>direct debit</option><option>cash</option><option>estimate</option></select> goes out automatically tomorrow.</span>
+      </div>
+      <div class="feedback" id="fb-dd8"></div>
+      <div class="feedback" id="fb-dd9"></div>
+
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>Great — that's one less thing to worry about.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERSATION 4 -->
+  <div class="convo-card">
+    <div class="convo-title">📍 Conversation 4: Checking the Totals</div>
+    <div class="convo-body">
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>Let me do a rough <select class="dropdown" id="dd10" onchange="updateA3Progress()"><option value="">— choose —</option><option>estimate</option><option>deposit</option><option>withdrawal</option></select> before we check with the calculator.</span>
+      </div>
+      <div class="feedback" id="fb-dd10"></div>
+
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>Good idea. The <select class="dropdown" id="dd11" onchange="updateA3Progress()"><option value="">— choose —</option><option>balance</option><option>total</option><option>salary</option></select> of all bills is $1,473.55.</span>
+      </div>
+      <div class="feedback" id="fb-dd11"></div>
+
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>That sounds right. If we <select class="dropdown" id="dd12" onchange="updateA3Progress()"><option value="">— choose —</option><option>add</option><option>subtract</option><option>multiply</option></select> that from our balance, we'll have about $1,676 left.</span>
+      </div>
+      <div class="feedback" id="fb-dd12"></div>
+    </div>
+  </div>
+
+  <!-- CONVERSATION 5 -->
+  <div class="convo-card">
+    <div class="convo-title">📍 Conversation 5: Checking Transactions</div>
+    <div class="convo-body">
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>I checked our <select class="dropdown" id="dd13" onchange="updateA3Progress()"><option value="">— choose —</option><option>salary</option><option>transaction record</option><option>electricity</option></select> and found something unusual.</span>
+      </div>
+      <div class="feedback" id="fb-dd13"></div>
+
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>What did you find?</span>
+      </div>
+
+      <div class="convo-line">
+        <span class="speaker b">Fatima:</span>
+        <span>There was a $65.00 <select class="dropdown" id="dd14" onchange="updateA3Progress()"><option value="">— choose —</option><option>credit</option><option>debit</option><option>salary</option></select> for car rego we forgot about.</span>
+      </div>
+      <div class="feedback" id="fb-dd14"></div>
+
+      <div class="convo-line">
+        <span class="speaker">Ahmed:</span>
+        <span>We should check our transactions every <select class="dropdown" id="dd15" onchange="updateA3Progress()"><option value="">— choose —</option><option>year</option><option>fortnight</option><option>quarter</option></select> to stay on top of our money.</span>
+      </div>
+      <div class="feedback" id="fb-dd15"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkA3()">✓ Check Answers</button>
+    <button class="btn btn-outline" onclick="resetA3()">↺ Reset</button>
+    <button class="btn btn-gold" onclick="showAnswerKey('a3')">📋 Answer Key</button>
+  </div>
+
+  <div class="score-banner" id="a3-score">
+    <div>
+      <div class="score-big" id="a3-score-num"></div>
+      <div class="score-msg" id="a3-score-msg"></div>
+    </div>
+    <div style="flex:1;font-size:14px;color:#A8C8D8;line-height:1.7" id="a3-score-detail"></div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- ── ANSWER KEY MODAL ── -->
+<div id="ak-overlay" onclick="closeAK(event)">
+  <div id="ak-modal" onclick="event.stopPropagation()">
+    <div id="ak-modal-head">
+      <h3 id="ak-title">Answer Key</h3>
+      <button id="ak-close" onclick="closeAK()">✕</button>
+    </div>
+    <div id="ak-body"></div>
+  </div>
+</div>
+
+<script>
+// ── TAB SWITCHING ─────────────────────────────────────
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── ANSWER DATA ───────────────────────────────────────
+const A1_ANSWERS = {
+  a1q1: 'balance', a1q2: 'debit', a1q3: 'quarterly', a1q4: 'BPay',
+  a1q5: 'fortnightly', a1q6: 'transaction record', a1q7: 'credit',
+  a1q8: 'direct debit', a1q9: 'estimate', a1q10: 'remaining'
+};
+
+const A2_RADIO = {
+  a2q1: '$1,240.00', a2q2: 'Rental payment', a2q3: 'Twice',
+  a2q4: 'Debit', a2q5: '$1,766.50', a2q11: '$2,070.00', a2q14: '$48.00'
+};
+const A2_CALC = {
+  a2q6: '$1,920.00', a2q7: '$392.10', a2q8: '$458.60',
+  a2q9: '$302.15', a2q10: '$1,865.65', a2q12: '$3,520.00',
+  a2q13: '$1,473.55', a2q15: '$204.35'
+};
+
+const A3_ANSWERS = {
+  dd1: 'balance', dd2: 'deposited', dd3: 'credits',
+  dd4: 'quarter', dd5: 'up', dd6: 'BPay',
+  dd7: 'fortnight', dd8: 'sorted', dd9: 'direct debit',
+  dd10: 'estimate', dd11: 'total', dd12: 'subtract',
+  dd13: 'transaction record', dd14: 'debit', dd15: 'fortnight'
+};
+
+// ── HELPERS ───────────────────────────────────────────
+function scoreLine(got, total) {
+  const pct = Math.round(got / total * 100);
+  let msg;
+  if (pct === 100) msg = "🎉 Perfect score! Excellent work!";
+  else if (pct >= 80) msg = "⭐ Great job! Almost there.";
+  else if (pct >= 60) msg = "👍 Good effort. Review the questions you missed.";
+  else msg = "📚 Keep practising — you'll get there!";
+  return { pct, msg };
+}
+
+function normaliseMoney(s) {
+  return s.trim().replace(/\s/g,'').replace(/,/g,'');
+}
+
+// ── ACTIVITY 1 ────────────────────────────────────────
+function updateA1Progress() {
+  let n = 0;
+  for (let i = 1; i <= 10; i++) {
+    if (document.querySelector(`input[name="a1q${i}"]:checked`)) n++;
+  }
+  document.getElementById('a1-prog').style.width = (n/10*100)+'%';
+  document.getElementById('a1-prog-count').textContent = n+' / 10 answered';
+}
+
+document.querySelectorAll('#a1 input[type=radio]').forEach(r => {
+  r.addEventListener('change', () => {
+    const card = r.closest('.q-card');
+    card.querySelectorAll('.opt-label').forEach(l => l.classList.remove('selected'));
+    r.closest('.opt-label').classList.add('selected');
+    updateA1Progress();
+  });
+});
+
+function checkA1() {
+  let score = 0;
+  for (let i = 1; i <= 10; i++) {
+    const name = `a1q${i}`;
+    const chosen = document.querySelector(`input[name="${name}"]:checked`);
+    const fb = document.getElementById(`fb-${name}`);
+    const card = document.getElementById(name);
+    const labels = card.querySelectorAll('.opt-label');
+    const correct = A1_ANSWERS[name];
+
+    labels.forEach(l => {
+      l.classList.remove('correct','wrong','reveal-correct');
+      const val = l.querySelector('input').value;
+      if (val === correct) l.classList.add('reveal-correct');
+    });
+
+    if (!chosen) {
+      fb.className = 'feedback show no';
+      fb.textContent = '⚠ Please choose an answer.';
+    } else if (chosen.value === correct) {
+      score++;
+      chosen.closest('.opt-label').classList.add('correct');
+      chosen.closest('.opt-label').classList.remove('reveal-correct');
+      fb.className = 'feedback show ok';
+      fb.textContent = '✓ Correct!';
+    } else {
+      chosen.closest('.opt-label').classList.add('wrong');
+      fb.className = 'feedback show no';
+      fb.textContent = `✗ The correct answer is: "${correct}"`;
+    }
+  }
+  const {pct, msg} = scoreLine(score, 10);
+  const sb = document.getElementById('a1-score');
+  sb.classList.add('show');
+  document.getElementById('a1-score-num').textContent = score+'/10';
+  document.getElementById('a1-score-msg').textContent = msg;
+  document.getElementById('a1-score-detail').innerHTML = `You scored <strong style="color:var(--gold2)">${pct}%</strong> on this activity.`;
+}
+
+function resetA1() {
+  document.querySelectorAll('#a1 input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('#a1 .opt-label').forEach(l => l.classList.remove('selected','correct','wrong','reveal-correct'));
+  document.querySelectorAll('#a1 .feedback').forEach(f => f.className = 'feedback');
+  document.getElementById('a1-score').classList.remove('show');
+  document.getElementById('a1-prog').style.width = '0%';
+  document.getElementById('a1-prog-count').textContent = '0 / 10 answered';
+}
+
+// ── ACTIVITY 2 ────────────────────────────────────────
+function updateA2Progress() {
+  let n = 0;
+  ['a2q1','a2q2','a2q3','a2q4','a2q5','a2q11','a2q14'].forEach(k => {
+    if (document.querySelector(`input[name="${k}"]:checked`)) n++;
+  });
+  ['a2q6','a2q7','a2q8','a2q9','a2q10','a2q12','a2q13','a2q15'].forEach(k => {
+    const el = document.getElementById(k);
+    if (el && el.value.trim()) n++;
+  });
+  document.getElementById('a2-prog').style.width = (n/15*100)+'%';
+  document.getElementById('a2-prog-count').textContent = n+' / 15 answered';
+}
+
+document.querySelectorAll('#a2 input[type=radio]').forEach(r => {
+  r.addEventListener('change', () => {
+    const card = r.closest('.q-card');
+    card.querySelectorAll('.opt-label').forEach(l => l.classList.remove('selected'));
+    r.closest('.opt-label').classList.add('selected');
+    updateA2Progress();
+  });
+});
+
+function checkA2() {
+  let score = 0;
+  // Radio
+  for (const [name, correct] of Object.entries(A2_RADIO)) {
+    const chosen = document.querySelector(`input[name="${name}"]:checked`);
+    const fb = document.getElementById(`fb-${name}`);
+    const card = document.getElementById(name) || document.querySelector(`[id="${name}"]`);
+    // find parent card
+    const parentCard = chosen ? chosen.closest('.q-card') : document.querySelector(`input[name="${name}"]`).closest('.q-card');
+    const labels = parentCard.querySelectorAll('.opt-label');
+    labels.forEach(l => {
+      l.classList.remove('correct','wrong','reveal-correct');
+      if (l.querySelector('input').value === correct) l.classList.add('reveal-correct');
+    });
+    if (!chosen) {
+      fb.className = 'feedback show no'; fb.textContent = '⚠ Please choose an answer.';
+    } else if (chosen.value === correct) {
+      score++;
+      chosen.closest('.opt-label').classList.add('correct');
+      chosen.closest('.opt-label').classList.remove('reveal-correct');
+      fb.className = 'feedback show ok'; fb.textContent = '✓ Correct!';
+    } else {
+      chosen.closest('.opt-label').classList.add('wrong');
+      fb.className = 'feedback show no'; fb.textContent = `✗ Correct answer: ${correct}`;
+    }
+  }
+  // Calc inputs
+  for (const [id, correct] of Object.entries(A2_CALC)) {
+    const el = document.getElementById(id);
+    const fb = document.getElementById(`fb-${id}`);
+    if (!el) continue;
+    const userVal = normaliseMoney(el.value);
+    const correctVal = normaliseMoney(correct);
+    if (!el.value.trim()) {
+      fb.className = 'feedback show no'; fb.textContent = '⚠ Please enter an answer.';
+      el.classList.remove('correct-ans','wrong-ans');
+    } else if (userVal === correctVal) {
+      score++;
+      el.classList.add('correct-ans'); el.classList.remove('wrong-ans');
+      fb.className = 'feedback show ok'; fb.textContent = '✓ Correct!';
+    } else {
+      el.classList.add('wrong-ans'); el.classList.remove('correct-ans');
+      fb.className = 'feedback show no'; fb.textContent = `✗ Correct answer: ${correct}`;
+    }
+  }
+  const {pct, msg} = scoreLine(score, 15);
+  const sb = document.getElementById('a2-score');
+  sb.classList.add('show');
+  document.getElementById('a2-score-num').textContent = score+'/15';
+  document.getElementById('a2-score-msg').textContent = msg;
+  document.getElementById('a2-score-detail').innerHTML = `You scored <strong style="color:var(--gold2)">${pct}%</strong> on this activity.`;
+}
+
+function resetA2() {
+  document.querySelectorAll('#a2 input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('#a2 .opt-label').forEach(l => l.classList.remove('selected','correct','wrong','reveal-correct'));
+  document.querySelectorAll('#a2 .calc-input').forEach(i => { i.value=''; i.classList.remove('correct-ans','wrong-ans'); });
+  document.querySelectorAll('#a2 .feedback').forEach(f => f.className = 'feedback');
+  document.getElementById('a2-score').classList.remove('show');
+  document.getElementById('a2-prog').style.width = '0%';
+  document.getElementById('a2-prog-count').textContent = '0 / 15 answered';
+}
+
+// ── ACTIVITY 3 ────────────────────────────────────────
+function updateA3Progress() {
+  let n = 0;
+  for (let i = 1; i <= 15; i++) {
+    const el = document.getElementById(`dd${i}`);
+    if (el && el.value) n++;
+  }
+  document.getElementById('a3-prog').style.width = (n/15*100)+'%';
+  document.getElementById('a3-prog-count').textContent = n+' / 15 answered';
+}
+
+function checkA3() {
+  let score = 0;
+  for (let i = 1; i <= 15; i++) {
+    const el = document.getElementById(`dd${i}`);
+    const fb = document.getElementById(`fb-dd${i}`);
+    if (!el || !fb) continue;
+    const correct = A3_ANSWERS[`dd${i}`];
+    el.classList.remove('correct-dd','wrong-dd');
+    if (!el.value) {
+      fb.className = 'feedback show no'; fb.textContent = '⚠ Please choose an answer.';
+    } else if (el.value === correct) {
+      score++;
+      el.classList.add('correct-dd');
+      fb.className = 'feedback show ok'; fb.textContent = '✓ Correct!';
+    } else {
+      el.classList.add('wrong-dd');
+      fb.className = 'feedback show no'; fb.textContent = `✗ Correct answer: "${correct}"`;
+    }
+  }
+  const {pct, msg} = scoreLine(score, 15);
+  const sb = document.getElementById('a3-score');
+  sb.classList.add('show');
+  document.getElementById('a3-score-num').textContent = score+'/15';
+  document.getElementById('a3-score-msg').textContent = msg;
+  document.getElementById('a3-score-detail').innerHTML = `You scored <strong style="color:var(--gold2)">${pct}%</strong> on this activity.`;
+}
+
+function resetA3() {
+  for (let i = 1; i <= 15; i++) {
+    const el = document.getElementById(`dd${i}`);
+    const fb = document.getElementById(`fb-dd${i}`);
+    if (el) { el.value = ''; el.classList.remove('correct-dd','wrong-dd'); }
+    if (fb) fb.className = 'feedback';
+  }
+  document.getElementById('a3-score').classList.remove('show');
+  document.getElementById('a3-prog').style.width = '0%';
+  document.getElementById('a3-prog-count').textContent = '0 / 15 answered';
+}
+
+// ── ANSWER KEY ────────────────────────────────────────
+const AK_DATA = {
+  a1: {
+    title: 'Activity 1 — Choose the Correct Word',
+    items: [
+      ['1','balance'], ['2','debit'], ['3','quarterly'], ['4','BPay'],
+      ['5','fortnightly'], ['6','transaction record'], ['7','credit'],
+      ['8','direct debit'], ['9','estimate'], ['10','remaining']
+    ]
+  },
+  a2: {
+    title: 'Activity 2 — Bank Transactions',
+    sections: [
+      { head: 'Section A: Comprehension', items: [
+        ['1','$1,240.00'],['2','Rental payment ($880.00)'],['3','Twice ($960 on 7 May and $960 on 21 May)'],
+        ['4','Debit (money goes out)'],['5','$1,766.50']
+      ]},
+      { head: 'Section B: Calculations', items: [
+        ['6','$960.00 + $960.00 = $1,920.00'],['7','$187.50 + $204.60 = $392.10'],
+        ['8','$246.00 + $78.40 + $134.20 = $458.60'],
+        ['9','$392.10 − $89.95 = $302.15'],
+        ['10','$187.50+$246.00+$78.40+$880.00+$45.00+$89.95+$204.60+$134.20 = $1,865.65']
+      ]},
+      { head: 'Section C: Problem Solving', items: [
+        ['11','$960+$960+$150 = $2,070.00'],
+        ['12','$880.00 × 4 = $3,520.00'],
+        ['13','$246+$78.40+$134.20+$89.95+$45+$880 = $1,473.55'],
+        ['14','$246.00 − $198.00 = $48.00'],
+        ['15','$1,444.35 − $1,240.00 = $204.35']
+      ]}
+    ]
+  },
+  a3: {
+    title: 'Activity 3 — Conversations',
+    sections: [
+      { head: 'Conversation 1', items: [['1','balance'],['2','deposited'],['3','credits']] },
+      { head: 'Conversation 2', items: [['4','quarter'],['5','up'],['6','BPay']] },
+      { head: 'Conversation 3', items: [['7','fortnight'],['8','sorted'],['9','direct debit']] },
+      { head: 'Conversation 4', items: [['10','estimate'],['11','total'],['12','subtract']] },
+      { head: 'Conversation 5', items: [['13','transaction record'],['14','debit'],['15','fortnight']] },
+    ]
+  }
+};
+
+function showAnswerKey(act) {
+  const data = AK_DATA[act];
+  document.getElementById('ak-title').textContent = '📋 ' + data.title;
+  let html = '';
+  if (data.items) {
+    html += '<div class="ak-section"><h4>Answers</h4>';
+    data.items.forEach(([n,a]) => html += `<div class="ak-item"><span class="ak-num">${n}.</span><span class="ak-ans"><strong>${a}</strong></span></div>`);
+    html += '</div>';
+  }
+  if (data.sections) {
+    data.sections.forEach(sec => {
+      html += `<div class="ak-section"><h4>${sec.head}</h4>`;
+      sec.items.forEach(([n,a]) => html += `<div class="ak-item"><span class="ak-num">${n}.</span><span class="ak-ans"><strong>${a}</strong></span></div>`);
+      html += '</div>';
+    });
+  }
+  document.getElementById('ak-body').innerHTML = html;
+  document.getElementById('ak-overlay').classList.add('show');
+}
+
+function closeAK(e) {
+  if (!e || e.target === document.getElementById('ak-overlay') || e.currentTarget === document.getElementById('ak-close'))
+    document.getElementById('ak-overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>
